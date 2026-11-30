@@ -3,7 +3,7 @@
 const { lstatSync, mkdirSync, readFileSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { DatabaseSync } = require("node:sqlite");
-const initial = require("./k12/migrations/S0-S1.json");
+const initial = require("./seed-s1.json");
 
 function prepareDatabase(path) {
   const db = new DatabaseSync(path);
