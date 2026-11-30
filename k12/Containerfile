@@ -2,7 +2,6 @@ FROM docker.io/library/node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c4
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
-COPY server.js fixture.js ./
-COPY k12/migrations/S0-S1.json ./k12/migrations/
+COPY server.js fixture.js seed-s1.json ./
 EXPOSE 8080
 CMD ["node", "server.js"]
